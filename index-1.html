@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nuruddeen Safiyanu — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── TOKENS ──────────────────────────────────────── */
+    :root {
+      --white:   #ffffff;
+      --off:     #f7f7f6;
+      --border:  #e4e4e1;
+      --muted:   #9b9b96;
+      --ink:     #1a1a18;
+      --accent:  #2563eb;   /* one deliberate pop of blue */
+      --mono:    'DM Mono', monospace;
+      --sans:    'DM Sans', sans-serif;
+      --nav-h:   60px;
+    }
+
+    /* ── RESET ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 24px;
+      z-index: 100;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    nav button {
+      background: none; border: none; cursor: pointer;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav button:hover, nav button.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .nav-name {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-right: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── PAGES ───────────────────────────────────────── */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+    }
+    .page.active { display: block; }
+
+    /* ── SECTION SHELL ───────────────────────────────── */
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    p { color: #444; margin-bottom: 16px; }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
+    }
+
+    /* ── PAGE 1: HOME ────────────────────────────────── */
+    .hero-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100vh - var(--nav-h));
+      padding: 0 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-tagline {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 480px;
+    }
+    .hero-cta {
+      margin-top: 36px;
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.8; }
+    .btn-dark { background: var(--ink); color: var(--white); }
+    .btn-outline {
+      background: none;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+    }
+    .status-dot {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 48px;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── PAGE 2: ABOUT ───────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .about-card {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .about-card .label {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .about-card .value { font-weight: 600; font-size: 0.95rem; }
+
+    /* ── PAGE 3: SKILLS ──────────────────────────────── */
+    .skill-group { margin-bottom: 36px; }
+    .skill-group h3 { margin-bottom: 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--off);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .tag.highlight { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    /* ── PAGE 4: PROJECTS ────────────────────────────── */
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .project-meta {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .project-num {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--muted);
+    }
+    .project-tech {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--accent); margin-top: 12px;
+    }
+
+    /* ── PAGE 5: EDUCATION ───────────────────────────── */
+    .edu-item {
+      display: flex; gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-year {
+      font-family: var(--mono); font-size: 12px;
+      color: var(--muted); min-width: 60px; padding-top: 3px;
+    }
+
+    /* ── PAGE 6: EXPERIENCE ──────────────────────────── */
+    .exp-card {
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--off);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .exp-role { font-weight: 600; }
+    .exp-place { color: var(--accent); font-family: var(--mono); font-size: 12px; }
+    .exp-period { color: var(--muted); font-family: var(--mono); font-size: 11px; margin-bottom: 10px; }
+
+    /* ── PAGE 7: BLOG ────────────────────────────────── */
+    .post-card {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; gap: 16px;
+    }
+    .post-date {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--muted); min-width: 70px; padding-top: 4px;
+    }
+    .post-title { font-weight: 500; margin-bottom: 4px; }
+    .post-excerpt { font-size: 0.875rem; color: #666; }
+
+    /* ── PAGE 8: CERTIFICATIONS ──────────────────────── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .cert-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .cert-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .cert-issuer {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--muted); margin-top: 6px;
+    }
+
+    /* ── PAGE 9: TOOLS ───────────────────────────────── */
+    .tool-row {
+      display: flex; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+      gap: 14px;
+    }
+    .tool-icon { font-size: 1.2rem; width: 30px; text-align: center; }
+    .tool-name { font-weight: 500; flex: 1; }
+    .tool-level {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--muted);
+    }
+    .bar-wrap { width: 80px; height: 4px; background: var(--border); border-radius: 2px; }
+    .bar-fill { height: 4px; background: var(--accent); border-radius: 2px; }
+
+    /* ── PAGE 10: CONTACT ────────────────────────────── */
+    .contact-links { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: var(--mono); font-size: 13px;
+      transition: border-color 0.15s, background 0.15s;
+      cursor: pointer;
+    }
+    .contact-link:hover { border-color: var(--ink); background: var(--off); }
+    .contact-icon { font-size: 1.1rem; width: 24px; text-align: center; }
+    .contact-note {
+      margin-top: 40px;
+      padding: 20px;
+      background: var(--off);
+      border-radius: 12px;
+      font-size: 0.875rem;
+      color: #555;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 520px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .cert-grid  { grid-template-columns: 1fr; }
+      .bar-wrap   { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav>
+  <span class="nav-name">NS /</span>
+  <button onclick="show('home')"    class="active" id="nav-home">home</button>
+  <button onclick="show('about')"   id="nav-about">about</button>
+  <button onclick="show('skills')"  id="nav-skills">skills</button>
+  <button onclick="show('projects')" id="nav-projects">projects</button>
+  <button onclick="show('education')" id="nav-education">education</button>
+  <button onclick="show('experience')" id="nav-experience">experience</button>
+  <button onclick="show('blog')"    id="nav-blog">blog</button>
+  <button onclick="show('certs')"   id="nav-certs">certs</button>
+  <button onclick="show('tools')"   id="nav-tools">tools</button>
+  <button onclick="show('contact')" id="nav-contact">contact</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 1 · HOME                                      -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page active" id="home">
+  <div class="hero-wrap">
+    <p class="eyebrow">Portfolio · 2025</p>
+    <h1>Nuruddeen<br>Safiyanu.</h1>
+    <p class="hero-tagline">
+      Computer Science student building clean, purposeful software.
+      Interested in web development, algorithms, and the craft of code.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-dark" onclick="show('projects')">View Projects</button>
+      <button class="btn btn-outline" onclick="show('contact')">Get in Touch</button>
+    </div>
+    <div class="status-dot">
+      <span class="dot"></span>
+      Available for internships &amp; collaborations
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 2 · ABOUT                                     -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="about">
+  <div class="shell">
+    <p class="eyebrow">Who I am</p>
+    <h2>About Me</h2>
+    <p>
+      Hi, I'm Nuruddeen — a Computer Science student with a passion for 
+      building things on the web and solving problems with code. I believe 
+      in writing software that is not just functional, but readable, 
+      maintainable, and purposeful.
+    </p>
+    <p>
+      When I'm not coding, I enjoy learning about how technology shapes 
+      society, exploring new tools and frameworks, and helping others 
+      understand programming concepts.
+    </p>
+
+    <hr class="divider">
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="label">Field</div>
+        <div class="value">Computer Science</div>
+      </div>
+      <div class="about-card">
+        <div class="label">Focus</div>
+        <div class="value">Web Development</div>
+      </div>
+      <div class="about-card">
+        <div class="label">Status</div>
+        <div class="value">Student</div>
+      </div>
+      <div class="about-card">
+        <div class="label">Looking for</div>
+        <div class="value">Internships</div>
+      </div>
+      <div class="about-card">
+        <div class="label">Languages</div>
+        <div class="value">English, Hausa</div>
+      </div>
+      <div class="about-card">
+        <div class="label">Based in</div>
+        <div class="value">Nigeria 🇳🇬</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 3 · SKILLS                                    -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="skills">
+  <div class="shell">
+    <p class="eyebrow">What I know</p>
+    <h2>Skills</h2>
+
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">HTML</span>
+        <span class="tag highlight">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Python</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Web &amp; Frameworks</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">Responsive Design</span>
+        <span class="tag">CSS Flexbox</span>
+        <span class="tag">CSS Grid</span>
+        <span class="tag">DOM Manipulation</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Computer Science Concepts</h3>
+      <div class="skill-tags">
+        <span class="tag">Data Structures</span>
+        <span class="tag">Algorithms</span>
+        <span class="tag">OOP</span>
+        <span class="tag">Databases</span>
+        <span class="tag">Networking Basics</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Tools &amp; Workflow</h3>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Linux CLI</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Team Collaboration</span>
+        <span class="tag">Self-directed Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 4 · PROJECTS                                  -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="projects">
+  <div class="shell">
+    <p class="eyebrow">What I've built</p>
+    <h2>Projects</h2>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-num">01</span>
+        <h3>Personal Portfolio Website</h3>
+      </div>
+      <p>This very website — a multi-page portfolio built with pure HTML and CSS, 
+      deployed on Vercel. Designed to be responsive, fast, and clean.</p>
+      <div class="project-tech">HTML · CSS · GitHub · Vercel</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-num">02</span>
+        <h3>Student Grade Calculator</h3>
+      </div>
+      <p>A Python command-line tool that takes student scores, computes averages, 
+      assigns letter grades, and outputs a summary report.</p>
+      <div class="project-tech">Python · File I/O · CLI</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-num">03</span>
+        <h3>To-Do List App</h3>
+      </div>
+      <p>A browser-based task manager built with HTML, CSS, and JavaScript. 
+      Supports adding, completing, and deleting tasks with local persistence.</p>
+      <div class="project-tech">HTML · CSS · JavaScript</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-num">04</span>
+        <h3>Sorting Algorithm Visualizer</h3>
+      </div>
+      <p>An interactive web page that animates bubble sort, selection sort, 
+      and insertion sort in real time — built to understand algorithms visually.</p>
+      <div class="project-tech">HTML · CSS · JavaScript</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-meta">
+        <span class="project-num">05</span>
+        <h3>Simple Calculator</h3>
+      </div>
+      <p>A functional, stylish calculator built with HTML, CSS and JavaScript, 
+      with keyboard support and proper operator precedence.</p>
+      <div class="project-tech">HTML · CSS · JavaScript</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 5 · EDUCATION                                 -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="education">
+  <div class="shell">
+    <p class="eyebrow">Academic background</p>
+    <h2>Education</h2>
+
+    <div class="edu-item">
+      <div class="edu-year">2022 →</div>
+      <div>
+        <h3>B.Sc. Computer Science</h3>
+        <p style="margin-bottom:6px; color:#555;">Currently studying core CS topics including data structures, 
+        algorithms, databases, operating systems, and software engineering.</p>
+        <div class="tag" style="display:inline-block; font-size:11px;">In Progress</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-year">2022</div>
+      <div>
+        <h3>Secondary School Certificate (WAEC / NECO)</h3>
+        <p>Completed secondary education with credits in Mathematics, 
+        English, Physics, Chemistry, and Economics.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h3>Relevant Coursework</h3>
+    <div class="skill-tags" style="margin-top:14px;">
+      <span class="tag">Introduction to Programming</span>
+      <span class="tag">Data Structures</span>
+      <span class="tag">Algorithms</span>
+      <span class="tag">Web Technologies</span>
+      <span class="tag">Database Systems</span>
+      <span class="tag">Computer Networks</span>
+      <span class="tag">Software Engineering</span>
+      <span class="tag">Discrete Mathematics</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 6 · EXPERIENCE                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="experience">
+  <div class="shell">
+    <p class="eyebrow">What I've done</p>
+    <h2>Experience</h2>
+
+    <div class="exp-card">
+      <div class="exp-role">Freelance Web Developer</div>
+      <div class="exp-place">Self-employed</div>
+      <div class="exp-period">2024 — Present</div>
+      <p>Built simple static websites for local businesses and individuals using 
+      HTML and CSS. Handled client requirements, iterating based on feedback.</p>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-role">Peer Tutor — Programming Fundamentals</div>
+      <div class="exp-place">University / Informal</div>
+      <div class="exp-period">2023 — Present</div>
+      <p>Helped fellow students understand programming basics: loops, functions, 
+      arrays, and debugging strategies. Ran informal study sessions.</p>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-role">Open Source Contributor (Learning)</div>
+      <div class="exp-place">GitHub</div>
+      <div class="exp-period">2024 — Present</div>
+      <p>Exploring open-source repositories, submitting issue reports, 
+      and making small documentation improvements as a first step into the OSS world.</p>
+    </div>
+
+    <hr class="divider">
+    <p style="font-size:0.9rem; color:#888;">
+      Building experience actively — open to internships, part-time roles, 
+      and collaborative projects. Let's work together.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 7 · BLOG                                      -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="blog">
+  <div class="shell">
+    <p class="eyebrow">Thoughts &amp; learning</p>
+    <h2>Blog</h2>
+    <p>I write about what I'm learning — concepts that clicked, bugs I've squashed, 
+    and ideas worth sharing.</p>
+
+    <div class="post-card">
+      <div class="post-date">Jun 2025</div>
+      <div>
+        <div class="post-title">How I built and deployed my first website for free</div>
+        <div class="post-excerpt">A walkthrough of using GitHub Pages and Vercel 
+        to host a static site without spending a cent.</div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-date">May 2025</div>
+      <div>
+        <div class="post-title">CSS Flexbox finally made sense to me — here's how</div>
+        <div class="post-excerpt">I struggled with layout for months. Then I drew 
+        it on paper. Here's what changed.</div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-date">Apr 2025</div>
+      <div>
+        <div class="post-title">Why every CS student should learn Git early</div>
+        <div class="post-excerpt">Version control isn't just for pros — it's the 
+        first real professional habit you can build as a student.</div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-date">Mar 2025</div>
+      <div>
+        <div class="post-title">Understanding Big-O notation without the jargon</div>
+        <div class="post-excerpt">A plain-language explanation of algorithm 
+        complexity that I wish someone had given me in year one.</div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-date">Feb 2025</div>
+      <div>
+        <div class="post-title">My first 30 days learning HTML and CSS</div>
+        <div class="post-excerpt">What worked, what didn't, and the resources 
+        that actually helped me move fast.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 8 · CERTIFICATIONS                            -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="certs">
+  <div class="shell">
+    <p class="eyebrow">Credentials</p>
+    <h2>Certifications</h2>
+    <p>Courses and credentials I've completed alongside my degree.</p>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <h3>Responsive Web Design</h3>
+        <div class="cert-issuer">freeCodeCamp · 2024</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🐍</div>
+        <h3>Python for Everybody</h3>
+        <div class="cert-issuer">Coursera / Univ. of Michigan · 2024</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔧</div>
+        <h3>Git &amp; GitHub Essentials</h3>
+        <div class="cert-issuer">Udemy · 2023</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">💡</div>
+        <h3>CS50 Introduction to Computer Science</h3>
+        <div class="cert-issuer">Harvard / edX · 2024</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <h3>JavaScript Algorithms &amp; Data Structures</h3>
+        <div class="cert-issuer">freeCodeCamp · 2025</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🖥️</div>
+        <h3>Introduction to SQL</h3>
+        <div class="cert-issuer">Khan Academy · 2023</div>
+      </div>
+    </div>
+
+    <p style="margin-top:28px; font-size:0.875rem; color:#888;">
+      Actively pursuing more certifications — update this page with real ones you earn!
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 9 · TOOLS                                     -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="tools">
+  <div class="shell">
+    <p class="eyebrow">My setup</p>
+    <h2>Tools I Use</h2>
+    <p>The software, platforms, and environments that are part of my daily workflow.</p>
+
+    <div class="tool-row">
+      <div class="tool-icon">📝</div>
+      <div class="tool-name">VS Code</div>
+      <div class="tool-level">Daily driver</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-icon">🐙</div>
+      <div class="tool-name">GitHub</div>
+      <div class="tool-level">Version control</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-icon">▲</div>
+      <div class="tool-name">Vercel</div>
+      <div class="tool-level">Deployment</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:75%"></div></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-icon">🐧</div>
+      <div class="tool-name">Linux / Terminal</div>
+      <div class="tool-level">CLI workflows</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:65%"></div></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-icon">🎨</div>
+      <div class="tool-name">Figma</div>
+      <div class="tool-level">UI sketching</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:50%"></div></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-icon">🐍</div>
+      <div class="tool-name">Python / pip</div>
+      <div class="tool-level">Scripting</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-icon">📦</div>
+      <div class="tool-name">npm</div>
+      <div class="tool-level">Package manager</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:55%"></div></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-icon">🔍</div>
+      <div class="tool-name">Chrome DevTools</div>
+      <div class="tool-level">Debugging</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:85%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- PAGE 10 · CONTACT                                  -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="page" id="contact">
+  <div class="shell">
+    <p class="eyebrow">Let's connect</p>
+    <h2>Contact</h2>
+    <p>I'm open to internships, projects, collaborations, and conversations. 
+    Reach out — I reply to every message.</p>
+
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:nuruddeen@example.com">
+        <span class="contact-icon">✉️</span>
+        nuruddeen@example.com
+      </a>
+      <a class="contact-link" href="https://github.com" target="_blank">
+        <span class="contact-icon">🐙</span>
+        github.com/nuruddeen-safiyanu
+      </a>
+      <a class="contact-link" href="https://linkedin.com" target="_blank">
+        <span class="contact-icon">💼</span>
+        linkedin.com/in/nuruddeen-safiyanu
+      </a>
+      <a class="contact-link" href="https://twitter.com" target="_blank">
+        <span class="contact-icon">𝕏</span>
+        @nuruddeen_dev
+      </a>
+    </div>
+
+    <div class="contact-note">
+      💡 <strong>Update this page</strong> with your real email, GitHub link, 
+      and LinkedIn before submitting. Those are the links recruiters click first.
+    </div>
+  </div>
+</section>
+
+<!-- ── SCRIPT ──────────────────────────────────────── -->
+<script>
+  function show(id) {
+    // hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    // show target
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    // scroll to top
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
